@@ -1,0 +1,133 @@
+/* Accordion Component */
+.accordion-container {
+  background: var(--surface);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.accordion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0 1.5rem;
+  border-bottom: 2px solid var(--background);
+  padding-left: 1.25rem;
+}
+
+.accordion-header h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--secondary);
+}
+
+.toggle-all-btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  margin-right: 0.5rem;
+}
+
+.toggle-all-btn:hover {
+  background: var(--secondary);
+  transform: scale(1.05);
+}
+
+.accordion-items {
+  display: flex;
+  flex-direction: column;
+}
+
+.accordion-item {
+  border-bottom: 1px solid var(--background);
+}
+
+.accordion-item:last-child {
+  border-bottom: none;
+}
+
+.accordion-button {
+  width: 100%;
+  background: var(--surface);
+  border: none;
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--secondary);
+  transition: all 0.3s ease;
+}
+
+.accordion-button:hover {
+  background-color: var(--background);
+  padding-left: 1.25rem;
+}
+
+.accordion-button.active {
+  background-color: var(--background);
+  color: var(--primary);
+}
+
+.step-number {
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  color: inherit;
+}
+
+.chevron-icon {
+  transition: transform 0.3s ease;
+  color: var(--primary);
+  font-size: 0.9rem;
+}
+
+.accordion-button.active .chevron-icon {
+  transform: rotate(180deg);
+}
+
+/* Accordion Content with Smooth Transition */
+.accordion-content {
+  padding: 1rem;
+  background-color: var(--background);
+  border-top: 1px solid var(--surface);
+  animation: slideDown 0.3s ease-out;
+  color: var(--secondary);
+  line-height: 1.7;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+  }
+  to {
+    opacity: 1;
+    max-height: 500px;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .accordion-button {
+    padding: 0.8rem;
+    font-size: 0.95rem;
+  }
+
+  .accordion-content {
+    padding: 0.8rem;
+  }
+
+  .toggle-all-btn {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+  }
+}
